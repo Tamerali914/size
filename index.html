@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7b3657">
+<title>مقاسك بسهولة</title>
+<style>
+:root{--plum:#7b3657;--rose:#f8edf2;--ink:#29232a;--muted:#716873;--line:#eadde4;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#fff8fb,#f5edf2);font-family:Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.7}
+main{max-width:760px;margin:28px auto;padding:16px}
+header{text-align:center;margin-bottom:20px}
+header .mark{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--plum);color:white;font-size:28px}
+h1{font-size:27px;margin:10px 0 3px;color:var(--plum)}
+.sub{color:var(--muted);margin:0}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;margin:14px 0;box-shadow:0 8px 26px #5a24400c}
+h2{font-size:19px;margin:0 0 14px;color:var(--plum)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:13px;border:1px solid #d9cbd2;border-radius:12px;font-size:17px;background:#fff;color:var(--ink)}
+small,.hint{color:var(--muted);font-size:13px}
+button{border:0;border-radius:13px;padding:14px 18px;font-size:17px;font-weight:bold;cursor:pointer}
+.primary{background:var(--plum);color:#fff;width:100%;margin-top:18px}
+.secondary{background:var(--rose);color:var(--plum);width:100%;margin-top:10px}
+.result{display:none;text-align:center;background:var(--rose);border:1px solid #e8cbd9;border-radius:17px;padding:18px;margin-top:18px}
+.result strong{display:block;font-size:38px;color:var(--plum);line-height:1.35}
+.result .mini{font-size:18px;font-weight:bold}
+.note{background:#fff8e9;border:1px solid #f0dfb6;border-radius:12px;padding:12px;color:#66552d;font-size:13px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{background:#fff7fa;border-radius:13px;padding:12px}
+.step b{color:var(--plum)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:520px){main{margin:8px auto;padding:12px}.card{padding:17px}.grid,.steps{grid-template-columns:1fr}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="mark">♡</div>
+ <h1>مقاسك بسهولة</h1>
+ <p class="sub">مساعد بسيط لمعرفة مقاس حمالة الصدر والبانتي</p>
+</header>
+
+<section class="card">
+<h2>١. مقاس حمالة الصدر</h2>
+<div class="steps">
+ <div class="step"><b>قياس أسفل الصدر</b><br><small>لفّي شريط القياس حول الجسم أسفل الثدي مباشرة، ويكون مريحاً وليس مشدوداً.</small></div>
+ <div class="step"><b>قياس محيط الصدر</b><br><small>قيسي حول أكثر منطقة امتلاءً في الصدر، مع إبقاء الشريط مستوياً.</small></div>
+</div>
+<div class="grid" style="margin-top:16px">
+ <div>
+  <label for="under">محيط أسفل الصدر (سم)</label>
+  <input id="under" type="number" min="50" max="150" step="0.5" placeholder="مثال: 78">
+ </div>
+ <div>
+  <label for="bust">محيط الصدر (سم)</label>
+  <input id="bust" type="number" min="50" max="170" step="0.5" placeholder="مثال: 94">
+ </div>
+</div>
+<button class="primary" onclick="braSize()">احسبي مقاس البرا</button>
+<div class="result" id="braResult" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>٢. مقاس البانتي</h2>
+<p class="hint">قيسي حول أعرض منطقة في الأرداف، مع إبقاء شريط القياس مستوياً. ويمكن إضافة قياس الوسط للمساعدة في التأكد.</p>
+<div class="grid">
+ <div>
+  <label for="hip">محيط الأرداف (سم)</label>
+  <input id="hip" type="number" min="60" max="180" step="0.5" placeholder="مثال: 102">
+ </div>
+ <div>
+  <label for="waist">محيط الوسط (سم) – اختياري</label>
+  <input id="waist" type="number" min="40" max="150" step="0.5" placeholder="مثال: 76">
+ </div>
+</div>
+<button class="primary" onclick="pantySize()">احسبي مقاس البانتي</button>
+<div class="result" id="pantyResult" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>ملاحظات مهمة</h2>
+<div class="note">النتيجة تقديرية كبداية وفق جدول مقاسات أوروبي شائع، وليست ضماناً للمقاس المناسب. تختلف المقاسات وقصّات الكاب والبانتي بين الماركات، لذلك يُفضّل تجربة المقاس أو مراجعة جدول الشركة المصنّعة.</div>
+<p class="hint">لو المقاس بين درجتين، جرّبي الدرجتين وتأكدي أن الحزام ثابت ومريح، وأن الكاب لا يضغط على الثدي ولا يترك فراغاً واضحاً.</p>
+</section>
+<footer>يمكن فتح هذه الصفحة على الموبايل أو الكمبيوتر من المتصفح.</footer>
+</main>
+<script>
+function show(id,html){const el=document.getElementById(id);el.style.display='block';el.innerHTML=html;}
+function braSize(){
+ const u=Number(document.getElementById('under').value), b=Number(document.getElementById('bust').value);
+ if(!u||!b||u<50||u>150||b<50||b>170||b<=u){show('braResult','من فضلك أدخلي قياسين صحيحين، ويجب أن يكون محيط الصدر أكبر من أسفل الصدر.');return;}
+ const bands=[65,70,75,80,85,90,95,100,105,110,115,120];
+ let band=bands.reduce((a,c)=>Math.abs(c-u)<Math.abs(a-u)?c:a);
+ let d=b-band;
+ const cups=[['AA',10,12],['A',12,14],['B',14,16],['C',16,18],['D',18,20],['E',20,22],['F',22,24],['G',24,26],['H',26,28]];
+ let cup=cups.find(x=>d>=x[1] && d<x[2]);
+ let cupName=cup?cup[0]:(d<10?'أقل من AA':'أكبر من H');
+ // Approximate UK cup-label equivalent to the EU cup label.
+ const ukCupMap={AA:'AA',A:'A',B:'B',C:'C',D:'D',E:'DD',F:'E',G:'F',H:'FF'};
+ const ukBand=band===65?'30':band===70?'32':band===75?'34':band===80?'36':band===85?'38':band===90?'40':band===95?'42':band===100?'44':band===105?'46':band===110?'48':band===115?'50':'52';
+ const ukCup=ukCupMap[cupName] || cupName;
+ const euMsg=cup?`${band}${cupName}`:`${band} – ${cupName}`;
+ const ukMsg=cup?`${ukBand}${ukCup}`:`${ukBand} – ${ukCup}`;
+ show('braResult',`المقاسان التقديريان<strong>${euMsg}</strong><span class="mini">النظام الأوروبي</span><strong style="font-size:30px">${ukMsg}</strong><span class="mini">النظام الإنجليزي (UK)</span><p class="hint">التحويل تقريبي؛ قد تختلف تسميات الكاب بين الماركات. جرّبي المقاس وتأكدي من جدول الشركة.</p><p class="hint">أسفل الصدر: ${u} سم | فرق القياسين: ${d.toFixed(1)} سم</p>`);
+}
+function pantySize(){
+ const h=Number(document.getElementById('hip').value), w=Number(document.getElementById('waist').value);
+ if(!h||h<60||h>180){show('pantyResult','من فضلك أدخلي محيط الأرداف بشكل صحيح.');return;}
+ let size,range;
+ if(h<88){size='XS';range='أقل من 88 سم';}
+ else if(h<94){size='S';range='88–93 سم';}
+ else if(h<100){size='M';range='94–99 سم';}
+ else if(h<106){size='L';range='100–105 سم';}
+ else if(h<114){size='XL';range='106–113 سم';}
+ else if(h<122){size='XXL';range='114–121 سم';}
+ else {size='3XL أو أكبر';range='122 سم فأكثر';}
+ show('pantyResult',`المقاس التقديري<strong>${size}</strong><span class="mini">محيط الأرداف: ${h} سم (${range})</span><p class="hint">${w?`محيط الوسط المسجل: ${w} سم. `:''}راجعي جدول الماركة لأن مقاسات البانتي تختلف بين الشركات.</p>`);
+}
+</script>
+</body>
+</html>
